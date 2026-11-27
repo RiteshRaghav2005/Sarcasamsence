@@ -1,0 +1,10 @@
+# ---- Core (Parts 1-4): everything you need to run the project offline ----
+flask>=3.0
+scikit-learn>=1.3
+numpy>=1.24
+scipy>=1.10
+joblib>=1.3
+
+# ---- Optional (Part 5): stronger models, install only if you want them ----
+# torch
+# transformers

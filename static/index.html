@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SarcasmSense AI - emotion-aware sarcasm detection</title>
+<link rel="icon" type="image/png" href="/static/favicon.png">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="bg-glow"></div>
+<header class="top">
+  <div class="brand">
+    <img class="logo" src="/static/logo.png" alt="SarcasmSense AI logo" width="48" height="48">
+    <div><h1>SarcasmSense <span>AI</span></h1><p>Emotion-aware sarcasm detection</p></div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="analyze">Analyze</button>
+  <button class="tab" data-tab="batch">Batch</button>
+  <button class="tab" data-tab="history">History</button>
+</nav>
+
+<main>
+<!-- ============ ANALYZE ============ -->
+<section id="tab-analyze" class="panel show">
+  <div class="grid2">
+    <div class="col">
+      <div class="card">
+        <h2>Enter a message</h2>
+        <div class="inputWrap">
+          <textarea id="input" maxlength="1500" placeholder="Type, paste, or tap the mic and speak, e.g.  Oh great, another Monday morning meeting."></textarea>
+          <button class="mic" id="micBtn" type="button" aria-label="Start voice input" title="Speak instead of typing">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/></svg>
+          </button>
+        </div>
+        <div class="micBar" id="micBar">
+          <label for="micLang">Voice language</label>
+          <select id="micLang">
+            <option value="en-IN">English (India)</option>
+            <option value="hi-IN">Hindi</option>
+          </select>
+          <span class="micStatus" id="micStatus" hidden>Listening...</span>
+        </div>
+        <div class="row between" style="margin-top:10px">
+          <span class="muted" id="count">0 / 1500</span>
+          <div class="row gap">
+            <button class="btn ghost" id="clearBtn">Clear</button>
+            <button class="btn primary" id="goBtn">Analyze</button>
+          </div>
+        </div>
+        <div class="chips" id="examples"></div>
+      </div>
+
+    </div>
+
+    <div class="col" id="resultCol">
+      <div class="card empty" id="emptyCard">
+        <div class="orb"></div>
+        <p>Your analysis will appear here.<br><span class="muted">Everything runs on this computer. No internet needed.</span></p>
+      </div>
+
+      <div id="result" hidden>
+        <div class="card">
+          <div class="verdictRow">
+            <div class="gauge"><svg viewBox="0 0 140 140" id="gauge"></svg><div class="gaugeTxt"><b id="gScore">0</b><small>% sarcasm</small></div></div>
+            <div class="verdictTxt">
+              <div class="badge" id="verdict">-</div>
+              <p class="muted">Confidence: <b id="conf">-</b></p>
+              <p class="muted">Main emotion: <b id="topEmo">-</b> <span class="small" id="emoSrc"></span></p>
+            </div>
+          </div>
+          <div class="hl" id="hl"></div>
+          <p class="explain" id="explain"></p>
+          <div class="chips" id="cues"></div>
+        </div>
+
+        <div class="grid2 inner">
+          <div class="card"><h3>Emotion radar</h3><svg viewBox="0 0 300 240" id="radar" class="radar"></svg></div>
+          <div class="card"><h3>Signals behind the decision</h3><div id="bars"></div></div>
+        </div>
+
+        <div class="card">
+          <h3>Most similar known examples <span class="muted small">(local retrieval)</span></h3>
+          <ul class="nbrs" id="nbrs"></ul>
+        </div>
+
+        <div class="card feedback">
+          <span>Was this right? Your answer teaches the model.</span>
+          <div class="row gap">
+            <button class="btn ghost" id="fbOk">Yes, correct</button>
+            <button class="btn ghost danger" id="fbBad">No, wrong</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BATCH ============ -->
+<section id="tab-batch" class="panel">
+  <div class="card">
+    <h2>Batch analysis</h2>
+    <p class="muted">Paste one message per line, or load a .txt / .csv file (a column called "text" is used when present).</p>
+    <textarea id="batchInput" placeholder="One message per line..."></textarea>
+    <div class="row between">
+      <input type="file" id="batchFile" accept=".txt,.csv">
+      <button class="btn primary" id="batchGo">Run batch</button>
+    </div>
+  </div>
+  <div class="card" id="batchOut" hidden>
+    <div class="row between"><h2 id="batchSummary">Results</h2><button class="btn ghost" id="batchDl">Download CSV</button></div>
+    <div class="tableWrap"><table id="batchTable"></table></div>
+  </div>
+</section>
+
+<!-- ============ HISTORY ============ -->
+<section id="tab-history" class="panel">
+  <div class="card">
+    <div class="row between"><h2>Recent analyses</h2><button class="btn ghost danger" id="histClear">Clear history</button></div>
+    <div class="tableWrap"><table id="histTable"></table></div>
+  </div>
+</section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
